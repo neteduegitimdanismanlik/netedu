@@ -155,14 +155,14 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Link href="/match" className="group bg-indigo-900 text-white rounded-2xl p-5 flex flex-col min-h-[210px] hover:bg-indigo-800 transition-colors">
-                <div className="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center mb-3 text-xl">🎯</div>
-                <h2 className="text-lg font-bold mb-1">University Match</h2>
-                <p className="text-sm text-indigo-200 leading-relaxed mb-2">
+              <Link href="/match" className="group bg-white border-2 border-indigo-100 rounded-2xl p-5 flex flex-col min-h-[210px] hover:border-indigo-300 transition-colors">
+                <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mb-3 text-xl">🎯</div>
+                <h2 className="text-lg font-bold text-gray-900 mb-1">University Match</h2>
+                <p className="text-sm text-gray-600 leading-relaxed mb-2">
                   See which universities you can apply to with your IB points and Higher Level subjects.
                 </p>
-                <p className="text-xs text-indigo-300 mb-4">79 universities · 8 countries · 2027 entry</p>
-                <span className="mt-auto inline-block self-start bg-white text-indigo-900 px-4 py-2 rounded-xl text-sm font-semibold group-hover:bg-indigo-50">
+                <p className="text-xs text-gray-400 mb-4">79 universities · 8 countries · 2027 entry</p>
+                <span className="mt-auto inline-block self-start bg-indigo-900 text-white px-4 py-2 rounded-xl text-sm font-semibold group-hover:bg-indigo-800">
                   Find my universities →
                 </span>
               </Link>
