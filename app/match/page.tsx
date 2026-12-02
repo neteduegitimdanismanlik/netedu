@@ -213,6 +213,21 @@ export default function Match() {
 
         {result?.universities?.length > 0 && (
           <div className="flex flex-col gap-4">
+            {result.locked > 0 && (
+              <div className="bg-indigo-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <p className="font-semibold text-sm">
+                    {`You're seeing ${result.universities.length} of ${result.universities.length + result.locked} universities you can apply to.`}
+                  </p>
+                  <p className="text-xs text-indigo-200 mt-0.5">
+                    {`Get Pro to see all ${result.universities.length + result.locked}, with the requirements and your chances for each.`}
+                  </p>
+                </div>
+                <Link href="/pricing" className="shrink-0 bg-white text-indigo-900 text-sm font-medium px-5 py-2.5 rounded-xl text-center hover:bg-indigo-50">
+                  Get Pro →
+                </Link>
+              </div>
+            )}
             {result.universities.map((u: any) => (
               <div key={u.id} className="bg-white rounded-2xl border border-gray-100 p-6">
                 <div className="flex items-start justify-between gap-4 mb-3">
@@ -273,13 +288,17 @@ export default function Match() {
             ))}
 
             {result.locked > 0 && (
-              <div className="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-6 text-center">
+              <div className="bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-6 text-center">
                 <div className="text-2xl mb-2">🔒</div>
-                <p className="text-sm font-medium text-gray-700 mb-1">{result.locked} more matches</p>
-                <p className="text-xs text-gray-500 mb-4 leading-relaxed">
-                  Free shows one Reach, one Match and one Safety. Pro shows every university we hold for your subject.
+                <p className="text-base font-semibold text-indigo-900 mb-1">
+                  {`${result.locked} more ${result.locked === 1 ? 'university matches' : 'universities match'} your profile`}
                 </p>
-                <Link href="/pricing" className="inline-block bg-indigo-900 text-white text-sm px-6 py-2.5 rounded-xl">See Pro →</Link>
+                <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+                  Free shows 3 examples: one Reach, one Match and one Safety. Get Pro to see every university you can apply to.
+                </p>
+                <Link href="/pricing" className="inline-block bg-indigo-900 text-white text-sm font-medium px-6 py-2.5 rounded-xl hover:bg-indigo-800">
+                  {`Get Pro to see all ${result.universities.length + result.locked} →`}
+                </Link>
               </div>
             )}
           </div>

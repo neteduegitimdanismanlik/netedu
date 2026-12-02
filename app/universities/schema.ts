@@ -323,6 +323,7 @@ function hasHl(studentHl: string[], required: string): boolean {
 /** " with 6,6,6 at HL" — or just " with 18 points across three HL subjects" when the string already says HL. */
 function hlPhrase(ibHl?: string): string {
   if (!ibHl) return ''
+  if (/^[\d,\s]+$/.test(ibHl)) return ` with ${ibHl.replace(/\s+/g, '')} HL`
   return /\bHL\b|Higher Level/i.test(ibHl) ? ` with ${ibHl}` : ` with ${ibHl} at HL`
 }
 
@@ -414,7 +415,7 @@ export function assessFit(
         }
       }
       const metAlt = matchCounts.find((m) => m.met)!.alt
-      reasons.push(`You have the Higher Level subjects this course needs (${metAlt.count} of ${metAlt.subjects.join(', ')}).`)
+      reasons.push(`You have the Higher Level subjects this course needs (${metAlt.count === 1 ? metAlt.subjects.join(' or ') : `${metAlt.count} of ${metAlt.subjects.join(', ')}`}).`)
     }
   }
 
@@ -475,7 +476,7 @@ export function assessFit(
       else verdict = 'safety'
 
       const shortfall = Math.abs(gap)
-      const stated = `Asks for ${effectiveIbPoints} IB points${hlPhrase(req.ibHl)}${ibPointsQualifierNote}`
+      const stated = `Requires ${effectiveIbPoints} points${hlPhrase(req.ibHl)}${ibPointsQualifierNote}`
 
       if (gap < 0 && withinPublishedRange) {
         reasons.push(
@@ -492,7 +493,7 @@ export function assessFit(
       }
     } else {
       missing.push(
-        `Asks for ${effectiveIbPoints} IB points${hlPhrase(req.ibHl)}${ibPointsQualifierNote}. Add your predicted total to see where you stand.`
+        `Requires ${effectiveIbPoints} points${hlPhrase(req.ibHl)}${ibPointsQualifierNote}. Add your predicted total to see where you stand.`
       )
     }
   }
@@ -512,7 +513,7 @@ export function assessFit(
       else verdict = 'safety'
 
       const shortfall = Math.abs(mebGap)
-      const stated = `This university asks for a Turkish diploma average of about ${req.mebMinAverage}/100 for this course.${req.mebNote ? ` ${req.mebNote}` : ''}`
+      const stated = `Requires a Turkish diploma average of about ${req.mebMinAverage}/100 for this course.${req.mebNote ? ` ${req.mebNote}` : ''}`
 
       if (mebGap < 0) {
         reasons.push(
@@ -552,7 +553,7 @@ export function assessFit(
         // are otherwise a Match, and burying it as a plain bullet reads as if
         // it doesn't matter.
         reasons.push(
-          `⚠️ This course asks for IELTS ${ieltsRequired}${ieltsComponentRequired ? ` with ${ieltsComponentRequired} in each part` : ''}; you have ${profile.ielts}.`
+          `⚠️ Requires IELTS ${ieltsRequired}${ieltsComponentRequired ? ` with ${ieltsComponentRequired} in each part` : ''}; you have ${profile.ielts}.`
         )
       }
     } else if (profile.toefl != null) {
@@ -560,10 +561,10 @@ export function assessFit(
       // than silently comparing nothing, and pass along whatever the
       // university's own English-policy note says about TOEFL specifically.
       reasons.push(
-        `This course asks for IELTS ${ieltsRequired}${ieltsComponentRequired ? ` overall, with ${ieltsComponentRequired} in each part` : ' overall'}. Check the official page for the TOEFL score it accepts.`
+        `Requires IELTS ${ieltsRequired}${ieltsComponentRequired ? ` overall, with ${ieltsComponentRequired} in each part` : ' overall'}. Check the official page for the TOEFL score it accepts.`
       )
     } else {
-      missing.push(`This course asks for IELTS ${ieltsRequired}. Add your English score to check.`)
+      missing.push(`Requires IELTS ${ieltsRequired}. Add your English score to check.`)
     }
   }
 
