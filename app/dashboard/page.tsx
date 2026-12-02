@@ -137,31 +137,6 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
           {/* Main tools: what the platform is for this exam season. */}
           <div className="md:col-span-3 md:order-2 flex flex-col gap-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Link href="/match" className="group bg-indigo-900 text-white rounded-2xl p-7 flex flex-col min-h-[300px] hover:bg-indigo-800 transition-colors">
-                <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center mb-5 text-2xl">🎯</div>
-                <h2 className="text-xl font-bold mb-2">University Match</h2>
-                <p className="text-sm text-indigo-200 leading-relaxed mb-4">
-                  See which universities you can apply to with your IB points and Higher Level subjects.
-                </p>
-                <p className="text-xs text-indigo-300 mb-6">79 universities · 8 countries · 2027 entry</p>
-                <span className="mt-auto inline-block self-start bg-white text-indigo-900 px-5 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-indigo-50">
-                  Find my universities →
-                </span>
-              </Link>
-              <Link href="/coach" className="group bg-white border-2 border-indigo-100 rounded-2xl p-7 flex flex-col min-h-[300px] hover:border-indigo-300 transition-colors">
-                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-5 text-2xl">✍️</div>
-                <h2 className="text-xl font-bold text-gray-900 mb-2">Coach Corner</h2>
-                <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                  Get your IA and Extended Essay marked against the official IB criteria before you submit.
-                </p>
-                <p className="text-xs text-gray-400 mb-6">IA Checker · Topic Finder · Oral exam prep · Interview practice</p>
-                <span className="mt-auto inline-block self-start bg-indigo-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-indigo-800">
-                  Open Coach Corner →
-                </span>
-              </Link>
-            </div>
-
             <div className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <h2 className="font-semibold text-gray-800">Roadmap</h2>
@@ -178,6 +153,32 @@ export default function Dashboard() {
                 </Link>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <Link href="/match" className="group bg-indigo-900 text-white rounded-2xl p-5 flex flex-col min-h-[210px] hover:bg-indigo-800 transition-colors">
+                <div className="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center mb-3 text-xl">🎯</div>
+                <h2 className="text-lg font-bold mb-1">University Match</h2>
+                <p className="text-sm text-indigo-200 leading-relaxed mb-2">
+                  See which universities you can apply to with your IB points and Higher Level subjects.
+                </p>
+                <p className="text-xs text-indigo-300 mb-4">79 universities · 8 countries · 2027 entry</p>
+                <span className="mt-auto inline-block self-start bg-white text-indigo-900 px-4 py-2 rounded-xl text-sm font-semibold group-hover:bg-indigo-50">
+                  Find my universities →
+                </span>
+              </Link>
+              <Link href="/coach" className="group bg-white border-2 border-indigo-100 rounded-2xl p-5 flex flex-col min-h-[210px] hover:border-indigo-300 transition-colors">
+                <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center mb-3 text-xl">✍️</div>
+                <h2 className="text-lg font-bold text-gray-900 mb-1">Coach Corner</h2>
+                <p className="text-sm text-gray-600 leading-relaxed mb-2">
+                  Get your IA and Extended Essay marked against the official IB criteria before you submit.
+                </p>
+                <p className="text-xs text-gray-400 mb-4">IA Checker · Topic Finder · Oral exam prep · Interview practice</p>
+                <span className="mt-auto inline-block self-start bg-indigo-900 text-white px-4 py-2 rounded-xl text-sm font-semibold group-hover:bg-indigo-800">
+                  Open Coach Corner →
+                </span>
+              </Link>
+            </div>
+
           </div>
 
           {/* Not open yet: shown so students know they're coming, but not clickable. */}
