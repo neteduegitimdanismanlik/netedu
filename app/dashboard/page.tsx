@@ -134,49 +134,70 @@ export default function Dashboard() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="md:col-span-2 bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-4">Roadmap</h2>
-            <p className="text-sm text-gray-500 mb-4">Get your personalized step-by-step plan to reach your target university.</p>
-            <div className="flex flex-wrap gap-3">
-              {!profile && (
-                <Link href="/onboarding" className="bg-indigo-900 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-800 inline-block">
-                  Build my profile →
-                </Link>
-              )}
-              <Link href="/roadmap" className="bg-indigo-900 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-800 inline-block">
-                View my roadmap →
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+          {/* Main tools: what the platform is for this exam season. */}
+          <div className="md:col-span-3 md:order-2 flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <Link href="/match" className="group bg-indigo-900 text-white rounded-2xl p-7 flex flex-col min-h-[300px] hover:bg-indigo-800 transition-colors">
+                <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center mb-5 text-2xl">🎯</div>
+                <h2 className="text-xl font-bold mb-2">University Match</h2>
+                <p className="text-sm text-indigo-200 leading-relaxed mb-4">
+                  See which universities you can apply to with your IB points and Higher Level subjects.
+                </p>
+                <p className="text-xs text-indigo-300 mb-6">79 universities · 8 countries · 2027 entry</p>
+                <span className="mt-auto inline-block self-start bg-white text-indigo-900 px-5 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-indigo-50">
+                  Find my universities →
+                </span>
+              </Link>
+              <Link href="/coach" className="group bg-white border-2 border-indigo-100 rounded-2xl p-7 flex flex-col min-h-[300px] hover:border-indigo-300 transition-colors">
+                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-5 text-2xl">✍️</div>
+                <h2 className="text-xl font-bold text-gray-900 mb-2">Coach Corner</h2>
+                <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                  Get your IA and Extended Essay marked against the official IB criteria before you submit.
+                </p>
+                <p className="text-xs text-gray-400 mb-6">IA Checker · Topic Finder · Oral exam prep · Interview practice</p>
+                <span className="mt-auto inline-block self-start bg-indigo-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-indigo-800">
+                  Open Coach Corner →
+                </span>
               </Link>
             </div>
-          </div>
-          <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-4">University Match</h2>
-            <p className="text-sm text-gray-500 mb-6">Find your Reach, Match and Safety universities.</p>
-            <Link href="/match" className="bg-indigo-900 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-800 inline-block">Find universities →</Link>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-          <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-2">Portfolio</h2>
-            <p className="text-sm text-gray-500 mb-4">Add your certificates and projects.</p>
-            <Link href="/portfolio" className="text-xs bg-indigo-900 text-white px-3 py-1.5 rounded-full hover:bg-indigo-800 inline-block">View →</Link>
+            <div className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 className="font-semibold text-gray-800">Roadmap</h2>
+                <p className="text-sm text-gray-500">Your step-by-step plan to reach your target university.</p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                {!profile && (
+                  <Link href="/onboarding" className="text-sm bg-indigo-900 text-white px-4 py-2 rounded-xl hover:bg-indigo-800">
+                    Build my profile →
+                  </Link>
+                )}
+                <Link href="/roadmap" className="text-sm border border-indigo-200 text-indigo-900 px-4 py-2 rounded-xl hover:bg-indigo-50">
+                  View my roadmap →
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-2">Alumni Corner</h2>
-            <p className="text-sm text-gray-500 mb-4">Learn from students who got in.</p>
-            <Link href="/alumni" className="text-xs bg-indigo-900 text-white px-3 py-1.5 rounded-full hover:bg-indigo-800 inline-block">View →</Link>
-          </div>
-          <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-2">CAS Activities</h2>
-            <p className="text-sm text-gray-500 mb-4">Find volunteer opportunities.</p>
-            <Link href="/cas" className="text-xs bg-indigo-900 text-white px-3 py-1.5 rounded-full hover:bg-indigo-800 inline-block">View →</Link>
-          </div>
-          <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h2 className="font-semibold text-gray-800 mb-2">Coach Corner</h2>
-            <p className="text-sm text-gray-500 mb-4">Coursework, interviews and oral exam prep.</p>
-            <Link href="/coach" className="text-xs bg-indigo-900 text-white px-3 py-1.5 rounded-full hover:bg-indigo-800 inline-block">Open →</Link>
-          </div>
+
+          {/* Not open yet: shown so students know they're coming, but not clickable. */}
+          <aside className="md:col-span-1 md:order-1 flex flex-col gap-3">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Coming soon</p>
+            {[
+              { icon: '📁', title: 'Portfolio', desc: 'Certificates and projects' },
+              { icon: '🎓', title: 'Alumni Corner', desc: 'Students who got in' },
+              { icon: '🌍', title: 'CAS Activities', desc: 'Projects and volunteering' },
+            ].map((b) => (
+              <div key={b.title} aria-disabled="true" className="bg-white/60 rounded-xl border border-dashed border-gray-200 p-3 flex items-center gap-3 cursor-default select-none">
+                <span className="text-lg opacity-60">{b.icon}</span>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-500">{b.title}</p>
+                  <p className="text-xs text-gray-400 leading-snug">{b.desc}</p>
+                </div>
+                <span className="ml-auto shrink-0 text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Soon</span>
+              </div>
+            ))}
+          </aside>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-100 p-6">

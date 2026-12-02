@@ -123,17 +123,17 @@ export default function Home() {
             </div>
             <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-indigo-200 transition-colors">
               <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><span className="text-xl">📁</span></div>
-              <h3 className="font-semibold text-gray-800 mb-2">Digital Portfolio</h3>
+              <h3 className="font-semibold text-gray-800 mb-2">Digital Portfolio <span className="ml-1 align-middle text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Coming soon</span></h3>
               <p className="text-sm text-gray-500 leading-relaxed">Track your certificates, projects and activities. Build your Academic Identity Score.</p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-indigo-200 transition-colors">
               <div className="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center mb-4"><span className="text-xl">🎓</span></div>
-              <h3 className="font-semibold text-gray-800 mb-2">Alumni Corner</h3>
+              <h3 className="font-semibold text-gray-800 mb-2">Alumni Corner <span className="ml-1 align-middle text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Coming soon</span></h3>
               <p className="text-sm text-gray-500 leading-relaxed">Connect with students who got accepted to your dream schools.</p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-indigo-200 transition-colors">
               <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center mb-4"><span className="text-xl">🌍</span></div>
-              <h3 className="font-semibold text-gray-800 mb-2">CAS Activities</h3>
+              <h3 className="font-semibold text-gray-800 mb-2">CAS Activities <span className="ml-1 align-middle text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Coming soon</span></h3>
               <p className="text-sm text-gray-500 leading-relaxed">Discover volunteer and extracurricular opportunities — and team up with other students to run projects together.</p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-indigo-200 transition-colors">

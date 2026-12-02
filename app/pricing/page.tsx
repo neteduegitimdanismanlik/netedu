@@ -58,8 +58,8 @@ const freeFeatures = [
   'Profile analysis — once a day',
   'Roadmap — your first term, rebuilt once a day',
   '3 matched universities — one Reach, one Match, one Safety',
-  'Browse, create and join CAS projects',
-  'Portfolio and Academic Identity Score',
+  'CAS projects (coming soon)',
+  'Portfolio and Academic Identity Score (coming soon)',
   'Parent panel and weekly reports',
 ]
 
@@ -69,7 +69,7 @@ const proFeatures = [
   'IA Checker',
   'Topic Finder',
   'Oral exam and interview prep',
-  'CAS project chat — work with other students',
+  'CAS project chat (coming soon)',
 ]
 
 export default function Pricing() {
