@@ -20,9 +20,9 @@
  */
 export const TRY_PER_USD = 48.5
 
-export const PRO_MONTHLY_USD = 19
-/** Priced for ~9 months of real use, not 12 — students are off in the summer. */
-export const PRO_ANNUAL_USD = 400
+export const PRO_MONTHLY_USD = 25
+/** Ten months' price for twelve: two months free against paying monthly. */
+export const PRO_ANNUAL_USD = 250
 
 /** Rounded to the nearest 10 TL so the sticker isn't a jagged FX artifact. */
 function tryPrice(usd: number): number {

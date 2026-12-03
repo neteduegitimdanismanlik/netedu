@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import { subjectGroups, subjectState } from '../rubrics/subject-map'
 import { PaddleCheckoutButton } from '../../components/PaddleCheckoutButton'
+import { StripeCheckoutButton } from '../../components/StripeCheckoutButton'
 import { PRO_MONTHLY_USD, PRO_ANNUAL_USD, PADDLE_PRICE_IDS } from '../../lib/billing-config'
 import type { BillingInterval } from '../../lib/billing-config'
 
@@ -28,6 +29,15 @@ const CONTACT = 'info@neteduapp.com'
  * ids *is* turning it on.
  */
 const paddleReady = Boolean(PADDLE_PRICE_IDS.monthly && PADDLE_PRICE_IDS.annual)
+
+/**
+ * Stripe checkout is switched on with NEXT_PUBLIC_STRIPE_CHECKOUT=on — set it
+ * in .env.local to test against the sandbox, and in Vercel only once the
+ * Atlas company's live Stripe account is ready. While it is unset, this page
+ * behaves exactly as before. When on, it takes priority over Paddle.
+ */
+const stripeReady = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT === 'on'
+const checkoutReady = stripeReady || paddleReady
 
 /**
  * The subject list is derived from the rubric registry, never hand-written —
@@ -126,7 +136,7 @@ export default function Pricing() {
               <p className="text-xs text-gray-400">For the year that decides where you go</p>
             </div>
 
-            {paddleReady ? (
+            {checkoutReady ? (
               <>
                 <div className="flex gap-1.5 mb-4 bg-gray-100 rounded-lg p-1 w-fit">
                   <button
@@ -154,7 +164,7 @@ export default function Pricing() {
                   <span className="text-sm text-gray-400"> {billingInterval === 'monthly' ? '/month' : '/year'}</span>
                   {billingInterval === 'annual' && (
                     <p className="text-xs text-gray-400 mt-1">
-                      ${PRO_MONTHLY_USD}/mo billed once a year — priced for the school year, not the summer.
+                      {`About $${(PRO_ANNUAL_USD / 12).toFixed(2)}/mo, billed once a year. Save $${PRO_MONTHLY_USD * 12 - PRO_ANNUAL_USD} — 2 months free.`}
                     </p>
                   )}
                 </div>
@@ -167,7 +177,11 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <PaddleCheckoutButton interval={billingInterval} />
+                {stripeReady ? (
+                  <StripeCheckoutButton interval={billingInterval} />
+                ) : (
+                  <PaddleCheckoutButton interval={billingInterval} />
+                )}
                 <a href={proMailto} className="mt-3 text-xs text-gray-400 hover:text-gray-600 text-center block">
                   Having trouble paying? Contact us →
                 </a>
