@@ -27,3 +27,10 @@ end $$;
 alter table public.subscriptions
   add constraint subscriptions_provider_check
   check (provider in ('iyzico', 'paddle', 'stripe'));
+
+-- The Stripe (and Paddle) webhooks upsert on provider_subscription_ref, which
+-- needs a unique index on that column. Without it every webhook failed with
+-- "there is no unique or exclusion constraint matching the ON CONFLICT
+-- specification". NULLs (iyzico rows still pending) don't collide.
+create unique index if not exists subscriptions_provider_subscription_ref_key
+  on public.subscriptions (provider_subscription_ref);
