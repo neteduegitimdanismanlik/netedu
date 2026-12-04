@@ -63,11 +63,24 @@ export async function POST(req: Request) {
       success_url: `${origin}/dashboard?checkout=success`,
       cancel_url: `${origin}/pricing?checkout=canceled`,
       managed_payments: { enabled: true },
+      // Shows an "Add promotion code" field on Stripe's page (e.g. NETEDU20).
+      // Codes are created in the Stripe Dashboard, never here.
+      allow_promotion_codes: true,
     }
     if (existing?.provider_customer_ref) params.customer = existing.provider_customer_ref
     else if (email) params.customer_email = email
 
-    const session = await getStripe().checkout.sessions.create(params as any)
+    let session
+    try {
+      session = await getStripe().checkout.sessions.create(params as any)
+    } catch (e: any) {
+      // Managed Payments doesn't document promotion codes. If Stripe ever
+      // rejects the field, sell without it rather than break checkout.
+      if (!/promotion/i.test(e?.message || '')) throw e
+      console.error('Stripe rejected allow_promotion_codes; retrying without it', e?.message)
+      delete params.allow_promotion_codes
+      session = await getStripe().checkout.sessions.create(params as any)
+    }
 
     return NextResponse.json({ url: session.url })
   } catch (e: any) {

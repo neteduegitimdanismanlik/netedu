@@ -178,7 +178,10 @@ export default function Pricing() {
                   ))}
                 </ul>
                 {stripeReady ? (
-                  <StripeCheckoutButton interval={billingInterval} />
+                  <>
+                    <StripeCheckoutButton interval={billingInterval} />
+                    <p className="text-xs text-gray-400 mt-2 text-center">Have a promo code? You can add it on the payment page.</p>
+                  </>
                 ) : (
                   <PaddleCheckoutButton interval={billingInterval} />
                 )}
