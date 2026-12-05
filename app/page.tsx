@@ -34,8 +34,9 @@ export default function Home() {
           <span className="text-indigo-900">dream university abroad.</span>
         </h1>
         <p className="text-xl text-gray-500 mb-10 max-w-2xl leading-relaxed">
-          <span className="font-semibold text-gray-800">A personal roadmap that takes you from Grade 9 to your offer letter.</span>{' '}
-          Know what to do every week, see which universities in the UK and Europe fit your grades, get your coursework checked and practise your interviews.
+          <span className="font-semibold text-gray-800">University matching + IA/EE checking + interview practice — all in one place.</span>
+          <br />
+          A personal roadmap that takes you from Grade 9 to your offer letter. Know what to do every week, see which universities fit your grades.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <a href="/auth" className="bg-gray-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-700 text-sm shadow-lg">
