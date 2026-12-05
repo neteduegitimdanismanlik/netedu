@@ -126,7 +126,7 @@ function wordCount(text: string): number {
  */
 async function extractPdfText(url: string): Promise<string> {
   const pdfjs: any = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
+  pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Dosya indirilemedi (HTTP ${res.status})`);

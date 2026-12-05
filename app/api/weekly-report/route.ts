@@ -13,9 +13,12 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function GET(req: Request) {
   try {
-    // Sends email to every linked parent — admin only, so it cannot be
-    // triggered by anyone hitting the URL.
-    if (!(await callerIsAdmin(req))) return forbidden()
+    // Sends email to every linked parent, so it cannot be triggered by anyone
+    // hitting the URL. Allowed callers: Vercel Cron (it sends
+    // "Authorization: Bearer <CRON_SECRET>" when that env var is set) or an admin.
+    const secret = process.env.CRON_SECRET
+    const fromCron = !!secret && req.headers.get('authorization') === `Bearer ${secret}`
+    if (!fromCron && !(await callerIsAdmin(req))) return forbidden()
 
     const { data: links } = await supabase
       .from('parent_links')

@@ -39,6 +39,15 @@ export const TR_GUIDES: { href: string; label: string }[] = [
 
 export function TrGuideLinks({ current }: { current: string }) {
   return (
+    <>
+    <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p className="text-sm font-medium text-indigo-900">
+        Üniversite eşleştirme + IA/EE kontrolü + mülakat pratiği, hepsi tek yerde.
+      </p>
+      <Link href="/auth" className="shrink-0 text-center bg-indigo-900 text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-indigo-800">
+        Ücretsiz başla →
+      </Link>
+    </div>
     <div className="border-t border-gray-200 pt-6 flex flex-wrap gap-2">
       {TR_GUIDES.filter((g) => g.href !== current).map((g) => (
         <Link
@@ -56,6 +65,7 @@ export function TrGuideLinks({ current }: { current: string }) {
         Üniversite ve bölüm şartları
       </Link>
     </div>
+    </>
   )
 }
 

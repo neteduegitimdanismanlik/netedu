@@ -51,7 +51,8 @@ export function consentMetadata(v: ConsentValue) {
     notice_accepted: v.noticeAccepted,
     notice_version: NOTICE_VERSION,
     marketing_opt_in: v.marketing,
-    improvement_opt_in: v.improvement,
+    // Texts are never used to improve the service (no opt-in offered).
+    improvement_opt_in: false,
     parent_email: isMinor(v) ? v.parentEmail.trim().toLowerCase() : '',
   }
 }
@@ -137,18 +138,6 @@ export default function ConsentFields({
           </span>
         </label>
 
-        <label className="flex items-start gap-2.5 text-sm text-gray-700">
-          <input
-            type="checkbox"
-            checked={value.improvement}
-            onChange={(e) => set({ improvement: e.target.checked })}
-            className="mt-0.5 h-4 w-4 accent-indigo-900"
-          />
-          <span>
-            NetEdu may use my uploaded texts, with anything that identifies me removed, to improve its feedback.
-            <span className="text-gray-400"> Optional</span>
-          </span>
-        </label>
       </div>
     </div>
   )

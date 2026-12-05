@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
   const db = consentAdmin()
   const now = new Date().toISOString()
-  const optIns = { marketing_opt_in: b.marketing === true, improvement_opt_in: b.improvement === true }
+  const optIns = { marketing_opt_in: b.marketing === true, improvement_opt_in: false }
 
   const { data: existing } = await db.from('consents').select('user_id').eq('user_id', userId).maybeSingle()
 

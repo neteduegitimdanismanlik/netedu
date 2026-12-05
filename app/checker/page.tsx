@@ -1,7 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
-import { storagePath } from '@/lib/storage'
 import { authHeaders } from '@/lib/session'
 import Navbar from '../components/Navbar'
 import AnnotatedText from '../components/AnnotatedText'
@@ -65,7 +64,9 @@ export default function Checker() {
 
   async function extractPdfText(f: File): Promise<string> {
     const pdfjs = await import('pdfjs-dist')
-    pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`
+    // Served from our own domain (public/pdf.worker.min.mjs, copied from the
+    // pinned pdfjs-dist version) instead of a third-party CDN.
+    pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
     const buffer = await f.arrayBuffer()
     const pdf = await pdfjs.getDocument({ data: buffer }).promise
     let text = ''
@@ -121,12 +122,8 @@ export default function Checker() {
           setLoading(false)
           return
         }
-        if (user) {
-          // Store the object path, not a public URL — the bucket is private.
-          const objectPath = storagePath(user.id, file.name)
-          const { error: uploadError } = await supabase.storage.from('checker-files').upload(objectPath, file)
-          if (!uploadError) fileUrl = objectPath
-        }
+        // The PDF itself never leaves this browser: only its extracted text
+        // is sent for marking.
       }
 
       setStatus('Marking against the official criteria (3 passes)...')
@@ -157,6 +154,17 @@ export default function Checker() {
     setLoading(false)
   }
 
+  async function deleteReport(id: string) {
+    if (!window.confirm('Delete this report and your text permanently? This cannot be undone.')) return
+    const res = await fetch(`/api/checker?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: await authHeaders() })
+    if (res.ok) {
+      setHistory((h) => h.filter((r) => r.id !== id))
+    } else {
+      const d = await res.json().catch(() => ({}))
+      alert(d.error || 'Could not delete the report.')
+    }
+  }
+
   const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0
   const canSubmit =
     resolution.kind === 'rubric' &&
@@ -172,6 +180,10 @@ export default function Checker() {
           <div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Coursework Checker</h1>
             <p className="text-sm text-gray-500">Marked against the criteria for your actual subject.</p>
+            <p className="text-xs text-gray-400 mt-1 max-w-xl">
+              🔒 Your work stays private: only you can see your reports. We never publish or share it, never add it to
+              plagiarism databases, and it is not used to train AI models. Delete any report anytime under &quot;My reports&quot;.
+            </p>
           </div>
           {history.length > 0 && (
             <button onClick={() => setShowHistory(!showHistory)}
@@ -186,7 +198,8 @@ export default function Checker() {
             <h3 className="font-semibold text-gray-800 mb-3 text-sm">Previous reports</h3>
             <div className="flex flex-col gap-2">
               {history.map((r, i) => (
-                <button key={i} onClick={() => {
+                <div key={r.id || i} className="flex items-stretch gap-2">
+                <button onClick={() => {
                   setResult({ ...r, rubricLabel: r.framework + ' — ' + r.document_type })
                   setAnalysedContent(r.full_content || '')
                   setShowHistory(false)
@@ -203,6 +216,16 @@ export default function Checker() {
                     <p className="text-xs text-gray-400">{r.total_score}/{r.total_max}</p>
                   </div>
                 </button>
+                {r.id && (
+                  <button
+                    onClick={() => deleteReport(r.id)}
+                    title="Delete this report and its text permanently"
+                    className="shrink-0 px-3 rounded-xl border border-gray-100 text-xs text-gray-400 hover:text-red-600 hover:border-red-200"
+                  >
+                    Delete
+                  </button>
+                )}
+                </div>
               ))}
             </div>
           </div>

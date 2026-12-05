@@ -34,7 +34,8 @@ export default function Home() {
           <span className="text-indigo-900">dream university.</span>
         </h1>
         <p className="text-xl text-gray-500 mb-10 max-w-2xl leading-relaxed">
-          One platform for the whole journey. Expert guidance and smart technology build your personalized roadmap — so you know exactly what to do, every single day.
+          <span className="font-semibold text-gray-800">University matching + IA/EE checking + interview practice — all in one place.</span>{' '}
+          See which universities you can apply to with your IB points, get your coursework marked against the official IB criteria, and practise your interviews.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <a href="/auth" className="bg-gray-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-700 text-sm shadow-lg">
@@ -44,7 +45,7 @@ export default function Home() {
             How it works
           </a>
         </div>
-        <p className="text-xs text-gray-400 mt-6">No credit card required · Free to start</p>
+        <p className="text-xs text-gray-400 mt-6">No credit card required · Free to start · University matching is free</p>
       </section>
 
       <section className="px-6 py-20">
@@ -57,8 +58,8 @@ export default function Home() {
             you want. No guessing, no last-minute scramble — just follow the plan.
           </p>
           <p className="text-sm text-gray-400 mt-6">
-            The first platform to bring your roadmap, coursework marking, university matching and
-            portfolio into one place — instead of five different tools and a spreadsheet.
+            University matching + IA/EE checking + interview practice — all in one place, instead of
+            three different tools and a spreadsheet.
           </p>
         </div>
       </section>
@@ -66,16 +67,16 @@ export default function Home() {
       <section className="px-6 py-12 border-y border-gray-100">
         <div className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
           <div>
-            <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Week by week</div>
-            <div className="text-sm text-gray-500">roadmap from today to your application</div>
+            <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">79 universities</div>
+            <div className="text-sm text-gray-500">matched to your IB points and HL subjects</div>
           </div>
           <div>
             <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Official criteria</div>
             <div className="text-sm text-gray-500">IB subjects marked against their own rubric</div>
           </div>
           <div>
-            <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">100%</div>
-            <div className="text-sm text-gray-500">personalized to you</div>
+            <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Interview practice</div>
+            <div className="text-sm text-gray-500">mock interviews and oral exam prep</div>
           </div>
         </div>
       </section>
@@ -149,7 +150,7 @@ export default function Home() {
       <section className="px-6 py-24 bg-gray-900">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to get started?</h2>
-          <p className="text-gray-400 mb-10 text-base leading-relaxed">Join students who are already building their path to top universities.</p>
+          <p className="text-gray-400 mb-10 text-base leading-relaxed">University matching + IA/EE checking + interview practice — all in one place. Start free and see where you stand today.</p>
           <a href="/auth" className="inline-block bg-green-500 text-white font-bold px-10 py-4 rounded-full hover:bg-green-600 text-sm shadow-lg">
             Create your free account →
           </a>

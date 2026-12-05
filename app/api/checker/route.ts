@@ -273,7 +273,10 @@ function pickQuote(candidates: { quote?: string; quoteNote?: string }[], content
 
 export async function POST(req: Request) {
   try {
-    const { rubricId, subject, title, content, fileUrl, level } = await req.json()
+    // fileUrl is ignored: the original PDF is no longer stored anywhere. Only
+    // the extracted text reaches us, and only for marking (see privacy note).
+    const { rubricId, subject, title, content, level } = await req.json()
+    const fileUrl = null
 
     // Never trust a userId sent by the client: derive it from the session token.
     // Marking costs money on every call, so this endpoint is signed-in and Pro
@@ -458,7 +461,9 @@ export async function POST(req: Request) {
       guarded: guards.length > 0,
     })
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+    // Log the detail on the server; never echo internals to the browser.
+    console.error('[api/checker]', e?.message)
+    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
   }
 }
 
@@ -480,6 +485,44 @@ export async function GET(req: Request) {
       .order('created_at', { ascending: false })
     return NextResponse.json({ reports: data || [] })
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 })
+    // Log the detail on the server; never echo internals to the browser.
+    console.error('[api/checker]', e?.message)
+    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
+  }
+}
+/* ------------------------------------------------------------------ */
+/* DELETE — a student removes one of their own reports                 */
+/* ------------------------------------------------------------------ */
+
+export async function DELETE(req: Request) {
+  try {
+    const userId = await callerId(req)
+    if (!userId) return unauthorized()
+
+    const id = new URL(req.url).searchParams.get('id') || ''
+    if (!/^[0-9a-f-]{36}$/i.test(id)) {
+      return NextResponse.json({ error: 'Invalid report id.' }, { status: 400 })
+    }
+
+    // Scoped to the caller: a report id belonging to someone else matches nothing.
+    const { data: row } = await supabase
+      .from('checker_reports')
+      .select('id, file_url')
+      .eq('id', id)
+      .eq('user_id', userId)
+      .maybeSingle()
+    if (!row) return NextResponse.json({ error: 'Report not found.' }, { status: 404 })
+
+    // Older reports may still have the original PDF in storage; remove it too.
+    if (row.file_url && !String(row.file_url).startsWith('http')) {
+      await supabase.storage.from('checker-files').remove([row.file_url])
+    }
+
+    const { error } = await supabase.from('checker_reports').delete().eq('id', id).eq('user_id', userId)
+    if (error) throw new Error(error.message)
+    return NextResponse.json({ deleted: true })
+  } catch (e: any) {
+    console.error('[api/checker DELETE]', e?.message)
+    return NextResponse.json({ error: 'Could not delete the report. Please try again.' }, { status: 500 })
   }
 }
