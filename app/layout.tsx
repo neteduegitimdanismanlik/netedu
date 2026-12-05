@@ -20,13 +20,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://neteduapp.com"),
   title: "NetEdu — Get into your dream university",
   description:
-    "Personalized university guidance for IB students — roadmap, coursework marking, university matching and portfolio in one place.",
+    "Your roadmap to studying abroad — a week-by-week plan, university matching, coursework checking and interview practice in one place.",
   openGraph: {
     siteName: "NetEdu",
     type: "website",
     title: "NetEdu — Get into your dream university",
     description:
-      "Personalized university guidance for IB students — roadmap, coursework marking, university matching and portfolio in one place.",
+      "Your roadmap to studying abroad — a week-by-week plan, university matching, coursework checking and interview practice in one place.",
   },
   twitter: { card: "summary_large_image" },
   verification: {

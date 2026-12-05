@@ -7,7 +7,7 @@ import { ImageResponse } from 'next/og'
  * renders every character.
  */
 
-export const alt = 'NetEdu — university guidance for IB students'
+export const alt = 'NetEdu — your roadmap to studying abroad'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -47,9 +47,9 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 44, fontWeight: 700 }}>NetEdu</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.1 }}>Get into your dream university</div>
+          <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.1 }}>Get into your dream university abroad</div>
           <div style={{ fontSize: 32, color: '#c7d2fe' }}>
-            IB requirements, IA and EE marking, and a roadmap built for you
+            A week-by-week roadmap, university matching and coursework checking
           </div>
         </div>
         <div style={{ fontSize: 28, color: '#a5b4fc' }}>neteduapp.com</div>

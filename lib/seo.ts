@@ -28,7 +28,7 @@ export function hasTurkish(enPath: string): boolean {
   return HAS_TURKISH_EXACT.has(enPath) || HAS_TURKISH_PREFIX.some((p) => enPath.startsWith(p))
 }
 
-const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'NetEdu — university guidance for IB students' }
+const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'NetEdu — your roadmap to studying abroad' }
 
 export function seo(path: string, m: { title: string; description: string }): Metadata {
   const isTr = path === '/tr' || path.startsWith('/tr/')
