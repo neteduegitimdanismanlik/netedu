@@ -27,7 +27,7 @@ export default function Home() {
 
       <section className="flex flex-col items-center justify-center text-center px-6 py-28 bg-gradient-to-b from-white to-gray-50">
         <div className="inline-flex items-center gap-2 bg-gray-100 text-gray-600 text-xs font-medium px-4 py-1.5 rounded-full mb-8 border border-gray-200">
-          🌍 Your roadmap to studying abroad
+          🎓 Personalized university guidance platform
         </div>
         <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 max-w-4xl leading-tight tracking-tight">
           Get into your<br />
