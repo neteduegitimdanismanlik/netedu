@@ -3,41 +3,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import { subjectGroups, subjectState } from '../rubrics/subject-map'
-import { PaddleCheckoutButton } from '../../components/PaddleCheckoutButton'
 import { StripeCheckoutButton } from '../../components/StripeCheckoutButton'
-import { PRO_MONTHLY_USD, PRO_ANNUAL_USD, PADDLE_PRICE_IDS } from '../../lib/billing-config'
+import { PRO_MONTHLY_USD, PRO_ANNUAL_USD } from '../../lib/billing-config'
 import type { BillingInterval } from '../../lib/billing-config'
 
 const CONTACT = 'info@neteduapp.com'
 
 /**
- * Card payments are not live yet — no registered company to collect through,
- * so Pro access is granted by hand after a student emails in. The Paddle
- * checkout below is real infrastructure, already wired up, but it must never
- * reach a student before scripts/paddle-setup-plans.js has actually been run
- * against a real Paddle account and its price ids pasted into
- * lib/billing-config.ts.
- *
- * This flag is what makes that safe by DEFAULT rather than by discipline: it
- * reads those price ids, not a separate on/off switch, so there is nothing
- * to remember to flip. Ship this file to production today, next month,
- * whenever — as long as PADDLE_PRICE_IDS stays empty, every visitor gets the
- * plain "email us" card below, identical to what is live now. The Paddle
- * card only appears once real price ids are pasted in, which only happens
- * once the company and the Paddle account are actually ready to charge
- * someone. Nobody needs to remember to "turn this on" — filling in the price
- * ids *is* turning it on.
+ * Stripe checkout is switched on with NEXT_PUBLIC_STRIPE_CHECKOUT=on (set in
+ * Vercel). While it is unset, the Pro card shows a plain "email us" button
+ * instead, so nobody can reach a checkout that isn't configured.
  */
-const paddleReady = Boolean(PADDLE_PRICE_IDS.monthly && PADDLE_PRICE_IDS.annual)
-
-/**
- * Stripe checkout is switched on with NEXT_PUBLIC_STRIPE_CHECKOUT=on — set it
- * in .env.local to test against the sandbox, and in Vercel only once the
- * Atlas company's live Stripe account is ready. While it is unset, this page
- * behaves exactly as before. When on, it takes priority over Paddle.
- */
-const stripeReady = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT === 'on'
-const checkoutReady = stripeReady || paddleReady
+const checkoutReady = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT === 'on'
 
 /**
  * The subject list is derived from the rubric registry, never hand-written —
@@ -177,14 +154,8 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                {stripeReady ? (
-                  <>
-                    <StripeCheckoutButton interval={billingInterval} />
-                    <p className="text-xs text-gray-400 mt-2 text-center">Have a promo code? You can add it on the payment page.</p>
-                  </>
-                ) : (
-                  <PaddleCheckoutButton interval={billingInterval} />
-                )}
+                <StripeCheckoutButton interval={billingInterval} />
+                <p className="text-xs text-gray-400 mt-2 text-center">Have a promo code? You can add it on the payment page.</p>
                 <a href={proMailto} className="mt-3 text-xs text-gray-400 hover:text-gray-600 text-center block">
                   Having trouble paying? Contact us →
                 </a>

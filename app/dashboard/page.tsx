@@ -68,6 +68,21 @@ export default function Dashboard() {
     setInviting(false)
   }
 
+  // Stripe's hosted Customer Portal: cancel, switch monthly/annual, update card, invoices.
+  async function manageSubscription() {
+    const res = await fetch('/api/billing/stripe/portal', { method: 'POST', headers: await authHeaders() })
+    const d = await res.json().catch(() => ({}))
+    if (res.ok && d.url) {
+      window.location.href = d.url
+      return
+    }
+    alert(
+      res.status === 404
+        ? 'We could not find a card subscription on this account. If you think this is wrong, e-mail info@neteduapp.com.'
+        : 'Could not open subscription settings. Please try again.'
+    )
+  }
+
   async function signOut() {
     await supabase.auth.signOut()
     window.location.href = '/'
@@ -89,7 +104,13 @@ export default function Dashboard() {
           <span className="font-semibold text-indigo-900 text-base">NetEdu</span>
         </Link>
         <div className="flex items-center gap-4">
-          <Link href="/pricing" className="text-xs text-indigo-700 font-medium hover:underline">Upgrade ✨</Link>
+          {profile?.plan === 'pro' ? (
+            <button onClick={manageSubscription} className="text-xs text-indigo-700 font-medium hover:underline">
+              Manage subscription
+            </button>
+          ) : profile?.plan !== 'unlimited' ? (
+            <Link href="/pricing" className="text-xs text-indigo-700 font-medium hover:underline">Upgrade ✨</Link>
+          ) : null}
           <span className="text-xs text-gray-400 hidden sm:block">{user?.email}</span>
           <button onClick={signOut} className="text-xs text-gray-500 border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50">Sign out</button>
         </div>

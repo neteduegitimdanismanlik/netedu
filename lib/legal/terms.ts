@@ -61,7 +61,7 @@ const tr: LegalDocument = {
       title: '8. Ücretsiz ve Pro plan',
       body: [
         'Ücretsiz plan, fiyatlandırma sayfasında belirtilen özelliklerle sınırlıdır. Pro plan bazı özelliklerde makul kullanım için günlük limitler içerir.',
-        `Pro planın liste fiyatı aylık ${PRO_MONTHLY_USD} ABD doları ya da yıllık ${PRO_ANNUAL_USD} ABD dolarıdır. Türkiye'de çıkarılmış kartlarla ödemeler, mevzuat gereği Türk lirası karşılığı üzerinden alınır.`,
+        `Pro planın liste fiyatı aylık ${PRO_MONTHLY_USD} ABD doları ya da yıllık ${PRO_ANNUAL_USD} ABD dolarıdır. Ödemeler Stripe üzerinden alınır; ödeme sayfasında tutar bulunduğun ülkenin para biriminde gösterilebilir ve ülkene göre KDV veya satış vergisi eklenebilir.`,
         'Abonelik, iptal edilene kadar her dönem sonunda otomatik yenilenir. İstediğin zaman iptal edebilirsin; iptal, içinde bulunulan dönemin sonunda geçerli olur.',
         'Satın almadan önce fiyat, kapsam, yenileme ve cayma hakkına ilişkin bilgiler, mesafeli sözleşmeler mevzuatı uyarınca ayrıca gösterilir. Hizmetin, onayınla cayma süresi içinde ifasına başlanması halinde cayma hakkı, mevzuatın öngördüğü ölçüde sona erebilir.',
       ],
@@ -154,7 +154,7 @@ const en: LegalDocument = {
       title: '8. Free and Pro plans',
       body: [
         'The Free plan includes the features listed on the pricing page. Pro includes daily limits on some features to keep use fair.',
-        `Pro is listed at USD ${PRO_MONTHLY_USD} per month or USD ${PRO_ANNUAL_USD} per year. Cards issued in Turkey are charged the Turkish lira equivalent, as Turkish law requires.`,
+        `Pro is listed at USD ${PRO_MONTHLY_USD} per month or USD ${PRO_ANNUAL_USD} per year. Payments are processed by Stripe; the checkout may show the amount in your local currency and add VAT or sales tax for your country.`,
         'Subscriptions renew automatically at the end of each period until cancelled. You can cancel at any time; cancellation takes effect at the end of the current period.',
         'Before you buy, we show you the price, what is included, renewal terms and your right of withdrawal as distance-selling law requires. If you ask us to start the service within the withdrawal period, the right of withdrawal may end to the extent the law allows.',
       ],

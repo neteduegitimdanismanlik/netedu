@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 import ConsentFields, { emptyConsent, validateConsent, consentMetadata, isMinor } from '../components/ConsentFields'
+import Turnstile, { TURNSTILE_SITE_KEY } from '../../components/Turnstile'
 
 /**
  * Sign in, sign up and "forgot password".
@@ -27,6 +28,7 @@ function cleanEmail(raw: string): string {
 function friendly(message: string): string {
   if (/invalid format|validate email/i.test(message)) return 'That e-mail address doesn\'t look right. Check it for typos.'
   if (/already registered|already been registered/i.test(message)) return 'This e-mail already has an account. Log in instead, or use "Forgot password?".'
+  if (/captcha/i.test(message)) return 'The security check failed or expired. Please try again.'
   return message
 }
 type Note = { kind: 'ok' | 'error'; text: string } | null
@@ -40,6 +42,12 @@ export default function Auth() {
   const [consent, setConsent] = useState(emptyConsent)
   // Offered after sign-up, or when a login fails because the address isn't confirmed yet.
   const [canResend, setCanResend] = useState(false)
+  // Cloudflare Turnstile token (empty when Turnstile isn't configured).
+  const [captchaToken, setCaptchaToken] = useState('')
+  const [captchaReset, setCaptchaReset] = useState(0)
+  const captchaMissing = Boolean(TURNSTILE_SITE_KEY) && !captchaToken
+  // Each token works once; get a fresh one after every attempt.
+  const nextCaptcha = () => setCaptchaReset((n) => n + 1)
 
   function switchMode(next: Mode) {
     setMode(next)
@@ -53,12 +61,17 @@ export default function Auth() {
   async function resendConfirmation() {
     const email = cleanEmail(rawEmail)
     if (!email) return
+    if (captchaMissing) {
+      setNote({ kind: 'error', text: 'Please wait for the security check below to finish, then try again.' })
+      return
+    }
     setLoading(true)
     const { error } = await supabase.auth.resend({
       type: 'signup',
       email,
-      options: { emailRedirectTo: `${window.location.origin}/dashboard` },
+      options: { emailRedirectTo: `${window.location.origin}/dashboard`, captchaToken: captchaToken || undefined },
     })
+    nextCaptcha()
     setNote(
       error
         ? { kind: 'error', text: friendly(error.message) }
@@ -70,12 +83,18 @@ export default function Auth() {
   async function handleSubmit() {
     const email = cleanEmail(rawEmail)
     setRawEmail(email)
+    if (captchaMissing) {
+      setNote({ kind: 'error', text: 'Please wait for the security check below to finish, then try again.' })
+      return
+    }
+    const captcha = captchaToken || undefined
+    nextCaptcha()
     setLoading(true)
     setNote(null)
     setCanResend(false)
 
     if (mode === 'login') {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      const { error } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken: captcha } })
       if (!error) {
         window.location.href = '/dashboard'
         return
@@ -94,6 +113,7 @@ export default function Auth() {
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/auth/reset`,
+          captchaToken: captcha,
         })
         setNote(
           error
@@ -118,6 +138,7 @@ export default function Auth() {
         options: {
           data: consentMetadata(consent),
           emailRedirectTo: `${window.location.origin}/dashboard`,
+          captchaToken: captcha,
         },
       })
       if (error) {
@@ -197,6 +218,8 @@ export default function Auth() {
           )}
 
           {mode === 'signup' && <ConsentFields value={consent} onChange={setConsent} />}
+
+          <Turnstile onToken={setCaptchaToken} resetKey={captchaReset} />
 
           {note && (
             <div className={`text-sm px-4 py-3 rounded-xl ${note.kind === 'ok' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>

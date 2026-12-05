@@ -7,7 +7,7 @@ import Stripe from 'stripe'
  * (sk_test_... or sk_live_...). The price ids and webhook secret must come
  * from the same mode — swap all four STRIPE_* env vars together.
  *
- * Built lazily (same reason as lib/paddle.ts): constructing at import time
+ * Built lazily: constructing at import time
  * would crash Next's build step on any deploy where the key isn't set yet.
  */
 let client: Stripe | null = null
